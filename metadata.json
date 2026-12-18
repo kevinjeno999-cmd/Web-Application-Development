@@ -1,0 +1,6 @@
+{
+  "name": "Tempo & Tone — Playlist Mood Matcher",
+  "description": "A warm hi-fi studio playlist mood matcher that recommends music genres, tempo profiles, and session pacing for studying, cleaning, exercising, and everyday routines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

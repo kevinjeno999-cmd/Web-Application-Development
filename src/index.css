@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #121110;
+  --surface: #1b1917;
+  --surface-elevated: #24211e;
+  --border-hairline: rgba(255, 244, 228, 0.08);
+  --border-strong: rgba(255, 244, 228, 0.16);
+  --foreground: #f5f0e8;
+  --muted-foreground: #a69e92;
+  --subtle-foreground: #7a7267;
+  --primary: #e69b3a;
+  --primary-hover: #f2ad52;
+  --primary-soft: rgba(230, 155, 58, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Calibrated Analog Hi-Fi Fader Controls */
+input[type="range"].studio-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  background-color: #2c2824;
+}
+
+input[type="range"].studio-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #f5f0e8;
+  border: 2px solid #e69b3a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-fader:hover::-webkit-slider-thumb,
+input[type="range"].studio-fader:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.1);
+  background: #ffffff;
+}
+
+input[type="range"].studio-fader::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #f5f0e8;
+  border: 2px solid #e69b3a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-fader:focus-visible {
+  outline: 2px solid #e69b3a;
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
